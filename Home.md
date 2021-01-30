@@ -1,1 +1,1 @@
-Welcome to the libertas_people wiki!
+In its current state, this application is capable of creating a user automatically on the device and allows that user to take surveys pulled in from the Qualtrics API.
