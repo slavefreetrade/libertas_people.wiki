@@ -1,0 +1,1 @@
+**Libertas People** • [releases page](https://github.com/slavefreetrade/libertas_people/releases) • [slavefreetrade website](https://slavefreetrade.org/)
