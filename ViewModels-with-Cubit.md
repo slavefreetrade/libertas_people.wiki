@@ -8,7 +8,7 @@ Cubit and Bloc are basically the same thing. If you see Bloc anywhere, just know
 
 There is a HomeScreenCubit and Survey Cubit. They both manage the state for their respective feature.
 
-##### States
+## States
 First, define an abstract state for the Cubit, ("SurveyState" for example). Then add all of the states that the feature will be in as classes that extend the abstract state (LoadingHomeScreenState or FailureHomeScreenState). In the super constructor of the Cubit, put in the intial state of the Cubit (UninitializedHomeScreenState() for example).
 
 Next, Create functions that represent user interaction in the Cubit (HomeScreenCubit only has one - loadHomeScreen(), SurveyCubit has many more). These are the functions that will be called from somewhere in the UI code (although you could reference another Cubit from a different cubit and call its functions, that gets pretty hard to keep track of).
@@ -21,7 +21,7 @@ You can use Enums, primitive data types or Classes to represent states. Classes 
 
 Note: The creators of bloc recommend you use Value typing like (https://pub.dev/packages/equatable) but I havent seemed to have needed it. I believe the concern is if you emit the same state twice, the widgets listening to these changes will not update because they hold referential equality. If you make them value types though, they wont be the same object in memory, so the widgets will rebuild. If you emit a Loading State at the beginning of each Cubit function call though, you should not run into this issue. 
 
-##### Integrate Cubit State into UI
+## Integrate Cubit State into UI
 1) Bloc Provider - above the MaterialApp() class in main, use either a BlocProvider or a MultiBlocProvider to provide the Cubit (Or Bloc) View Model to the rest of the app.
 
 2) call a Cubit function - context.bloc<HomeScreenCubit>().loadHomeScreen() will tell the HomeScreen Cubit to call that function. Just doing this will not change the UI, but the View Model will begin processing and emitting states. (you can also use BlocProvider.of<HomeScreenState>(context).loadHomeScreen() to do the same thing)
