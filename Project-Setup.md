@@ -11,7 +11,7 @@
 ## Qualtrics API key
 In `assets/` directory, make sure you add a `secrets.json` file and copy in the appropriate datacenter and apiKey json contents. `secrets.json` is referenced in the .gitignore and should not be committed to source control. If the API key is compromised, a new API key can be generated via the Qualtrics Dashboard. 
 
-In case you want to test the app out without having our API key
+In case you want to test the app without having our API key
 1. Go to [Qualtrics website](www.qualtrics.com).
 2. Make a test survey.
 3. Generate an API Key.
